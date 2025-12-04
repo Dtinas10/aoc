@@ -25,13 +25,13 @@ def function2(x,nv):
 
 def main(name_file,nv):
     result = 0
-    with open("3/input.txt") as file:
+    with open(name_file) as file:
         for line in file:
             result += function2(line.replace("\n", ""),nv)
     return result
 
-nv = 12    #number of digits
+nv = 2    #number of digits
 name_file = "3/input.txt"        
 # name_file = "3/test.txt"        
 print("Result: ",main(name_file,nv))
-print(timeit.timeit(lambda: main(name_file,nv), number=1)*10**(6))
+print("Time needed: ", timeit.timeit(lambda: main(name_file,nv), number=1), "seconds")
