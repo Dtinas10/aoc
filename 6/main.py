@@ -18,54 +18,64 @@ def f(lines):
     return r   
 
 def f2(lines):
-    r = 0
-    for idx in range(len(lines[0])):
-        if lines[len(lines)-1][idx] == '+':
-                r2 = 0
-        elif lines[len(lines)-1][idx] == '*':
-                r2 = 1
+    H = len(lines)
+    W = max(len(row) for row in lines)
+    rows = [row.rstrip("\n").ljust(W) for row in lines]
+
+    total = 0
+
+    def process_block(c0, c1):
+        nonlocal total
+        if c0 > c1:
+            return
+
+        op = None
+        nums = []
+
+        for j in range(c0, c1 + 1):
+            digits = "".join(
+                rows[i][j] for i in range(H - 1) if rows[i][j].isdigit()
+            )
+            if digits:
+                nums.append(int(digits))
+            if rows[H - 1][j] in "+*":
+                op = rows[H - 1][j]
 
 
-        num = ""
-        
-        max = -1
-        for l in range(len(lines)-1):
-            if len(lines[l][idx]) > max:
-                max = len(lines[l][idx])
-                
-        for m in range(max):
-            for l in range(len(lines)-1):
-                if len(lines[l][idx]) > m: 
-                    num+=(lines[l][idx][m])
-        print("-----")
-        print(num)
-        if lines[len(lines)-1][idx] == '+':
-            r2 += int(str(num))
-        elif lines[len(lines)-1][idx] == '*':
-            r2 *= int(str(num))
-        print(r2)
-        r += r2 
-    return r   
+        if op == "+":
+            val = sum(nums)
+        else:  
+            val = 1
+            for x in nums:
+                val *= x
 
+        total += val
+
+    start = 0
+    for j in range(W + 1):  
+        if j == W or all(rows[i][j] == " " for i in range(H)):
+            process_block(start, j - 1)
+            start = j + 1
+
+    return total
 
 
 
 
 def main(filename):
-    total, total2 = 0,0
-    lines = []
-    for  line in open(filename):
-        lines.append(line.split())
+    lines_split = []
+    for line in open(filename):
+        lines_split.append(line.split())
+    total1 = f(lines_split)
 
-    total = f(lines)
-    total2 = f2(lines)
+    lines_raw = [line.rstrip("\n") for line in open(filename)]
+    total2 = f2(lines_raw)
 
-    print(total)
-    print(total2)
+    print("Part 1:", total1)
+    print("Part 2:", total2)
 
 
-print("TEST: ")
-main("6/test.txt")
 
-print("INPUT: ")
-# main("6/input.txt")
+filename = "6/test.txt"
+filename = "6/input.txt"
+main(filename)
