@@ -8,7 +8,7 @@ end
 function prob1(lines)
     v = repeat("roygbv",1000)
     d = lines[1] == 'r' ? 6 : 0
-    for (idx1, l1) in enumerate(lines)
+    for l1 in lines
         for idx2 in (d+1):(d+7)
             if l1 == v[idx2]
                 d+=(idx2-d)
@@ -18,7 +18,6 @@ function prob1(lines)
     end
     return d-1
 end
-prob1("roygbv")
 
 function prob2(lines) # solution 67156852 
     lines = parsing(lines)
