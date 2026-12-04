@@ -32,7 +32,7 @@ function prob1(lines)
             if l == '#'
                 for (d,c) in enumerate(line[(idx2+1):end])
                     if c == '#'
-                        t += issquare(m, idx, idx2, d) 
+                        t += @inbounds issquare(m, idx, idx2, d) 
                     end
                 end
             end
@@ -44,13 +44,13 @@ end
 function prob2(lines)
     t = 0
     m = map(collect,lines)
-    for (idx,line) in enumerate(m)
+    @inbounds for (idx,line) in enumerate(m)
         for (idx2,l) in enumerate(line)
             if l == '#'
                 for (dl,cl) in enumerate(m[idx+1:end])
                     for (dc,c) in enumerate(cl[(idx2+1):end])
                         if c == '#'
-                            t += issquare2(m, idx, idx2, dl, dc) 
+                            t +=  issquare2(m, idx, idx2, dl, dc) 
                         end
                     end
                 end
